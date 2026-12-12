@@ -196,7 +196,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script>
 {
 // Formulaire Brevo « Inscription tableau de bord », liste « Tableau de bord, inscrits »
-const BREVO_ACTION = "https://dc41697a.sibforms.com/serve/MUIFAJ4ywGmW7p_G71eqjhq_M8gzDqBTjiTT8dGaWixSzhHpGtT7tWKQOFUxnR1NrRTKXBFnlvREPZPIhrKhLkU1-PhxRf3I-Qd1wMv9sdHRwyxK-PAHLBCyJoTq0WLgDvd3bboWgsyMmeUKal4Gqivi_kHCIeu2fgRaY48aySAyg9Y9RRo1Slj_gyujBvqpFmzA7gpbm6tgAu4B0A";
+const BREVO_ACTION = "https://dc41697a.sibforms.com/serve/MUIFAJ4ywGmW7p_G71eqjhq_M8gzDqBTjiTT8dGaWixSzhHpGtT7tWKQOFUxnR1NrRTKXBFnlvREPZPIhrKhLkU1-PhxRf3I-Qd1wMv9sdHRwyxK-PAHLBCyJoTq0WLgDvd3bboWgsyMmeUKal4Gqivi_kHCIeu2fgRaY48aySAyg9Y9RRo1Slj_gyujBvqpFmzA7gpbm6tgAu4B0A==";
 const PREVIEW = false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -237,7 +237,12 @@ f.addEventListener('submit',e=>{
   e.preventDefault();
   const p=document.getElementById('prenom').value.trim(),m=document.getElementById('email').value.trim();
   if(!p||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){msg.textContent="Indiquez votre prénom et une adresse e-mail valide.";msg.style.color="#FFD08A";return}
-  if(BREVO_ACTION&&!PREVIEW){f.action=BREVO_ACTION;f.method="POST";f.submit();return}
+  if(BREVO_ACTION&&!PREVIEW){
+    const b=f.querySelector('button[type=submit]'),fd=new FormData(f),ok=()=>{document.getElementById('formbox').innerHTML=`<div class="done"><b>Merci ${esc(p)}.</b>Le lien du tableau arrive dans votre boîte mail dans quelques minutes. Pensez à regarder dans les spams.</div>`};
+    b.disabled=true;b.textContent="Envoi…";msg.textContent="";
+    fetch(BREVO_ACTION+"?isAjax=1",{method:"POST",body:fd}).then(r=>r.json()).then(j=>{if(j&&j.success)ok();else{b.disabled=false;b.textContent="Recevoir le tableau";msg.textContent="L'inscription n'est pas passée. Réessayez dans un instant, ou écrivez-moi sur WhatsApp.";msg.style.color="#FFD08A"}})
+    .catch(()=>fetch(BREVO_ACTION,{method:"POST",body:fd,mode:"no-cors"}).then(ok,()=>{b.disabled=false;b.textContent="Recevoir le tableau";msg.textContent="Pas de connexion. Réessayez dans un instant.";msg.style.color="#FFD08A"}));
+    return}
   document.getElementById('formbox').innerHTML=`<div class="done"><b>Merci ${esc(p)}.</b>Sur la page en ligne, l'inscription part vers Brevo et le tableau arrive par e-mail. Cet aperçu n'envoie rien.</div>`;
 });
 }
