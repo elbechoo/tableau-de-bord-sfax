@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord gratuit pour commerces de Sfax</title>
+<meta name="description" content="Un tableau Google Sheets gratuit pour mesurer chaque semaine ce qu'internet rapporte à votre commerce. Construit après l'audit de 50 commerces de Sfax.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F3EC,#14110F);--ink:light-dark(#1A1714,#F1ECE2);--mut:light-dark(#6B645C,#A9A196);--blue:#1E40C8;--ochre:#F2A43A;--chaux:#F6F3EC;--rule:light-dark(#DED7C9,#3A342D);--card:light-dark(#FFFFFF,#1F1B18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.c{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:var(--chaux);position:relative;overflow:hidden}
+.big{position:absolute;top:-.07em;left:50%;transform:translateX(-50%);font:900 min(33vw,560px)/.78 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.01em;color:var(--chaux);white-space:nowrap;z-index:1;pointer-events:none;margin:0}
+.porte{position:absolute;z-index:2;right:max(24px,calc(50% - 640px));bottom:0;height:min(84%,820px);width:auto}
+.hd{position:absolute;z-index:3;left:0;right:0;top:0}
+.hd .w{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.mark{font:800 24px "Sofia Sans Extra Condensed",sans-serif;text-decoration:none;color:var(--chaux);background:var(--blue);padding:4px 10px 6px;margin-left:-10px}
+.mark span{font:700 22px "Reem Kufi",sans-serif;color:var(--ochre)}
+.hd nav a{font-weight:600;text-decoration:none;color:var(--chaux);background:var(--blue);padding:6px 10px;border-bottom:2px solid var(--ochre)}
+.txt{position:relative;z-index:3;padding:calc(min(33vw,560px)*.64 + 8px) 0 48px}
+.txt .w>div{width:min(540px,46%)}
+.txt h1{font-size:clamp(40px,3.9vw,58px);line-height:.95;color:#fff}
+.lead{font-size:18px;color:#DCE3FA;margin:14px 0 20px;max-width:30em}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#DCE3FA}
+input,select{font:16px "Sofia Sans",sans-serif;height:50px;padding:0 14px;border:0;border-radius:2px;background:#fff;color:#1A1714}
+label.full,form button,.fine{grid-column:1/-1}
+form button{height:56px;border:0;border-radius:2px;background:var(--ochre);color:#1A1714;font:800 25px "Sofia Sans Extra Condensed",sans-serif;cursor:pointer}
+form button:hover{background:#ffb85a}
+.fine{font-size:13px;color:#C7D1F6;margin:2px 0 0}
+.done{background:var(--chaux);color:#1A1714;border-left:6px solid var(--ochre);padding:20px 22px}
+.done b{display:block;font:800 30px "Sofia Sans Extra Condensed",sans-serif;margin-bottom:6px}
+@media(max-width:900px){
+.hd{position:relative}
+.big{position:relative;left:auto;top:auto;transform:none;text-align:center;font-size:40vw;margin-top:-.04em}
+.porte{position:relative;display:block;right:auto;height:auto;width:min(76vw,480px);margin:-7vw auto 0}
+.txt{padding:28px 0 44px}.txt .w>div{width:auto}
+}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section class="hero">
+<div class="hd"><div class="w"><a class="mark" href="#" aria-label="Accueil"><span lang="ar" dir="rtl">صفاقس</span></a><nav><a href="#contact">Contact</a></nav></div></div>
+<div class="big" aria-hidden="true">SFAX</div>
+<img class="porte" src="porte-sfax.webp" width="818" height="983" alt="Porte traditionnelle de la médina de Sfax, bleue cloutée dans un encadrement en arc ocre">
+<div class="txt"><div class="w"><div>
+<h1>Dix minutes le lundi pour savoir ce qu'internet rapporte à votre commerce.</h1>
+<p class="lead">Un tableau Google Sheets gratuit, construit après l'audit de 50 commerces de Sfax. Vous notez vos chiffres de la semaine, il vous dit ce qui progresse et quoi faire ensuite.</p>
+<div id="formbox">
+<form id="f" novalidate>
+<label>Prénom<input id="prenom" name="PRENOM" autocomplete="given-name" required></label>
+<label>E-mail<input id="email" name="EMAIL" type="email" autocomplete="email" required></label>
+<label class="full">Votre commerce<select id="type" name="COMMERCE">
+<option value="">Choisir</option><option>Café ou restaurant</option><option>Salon de beauté ou coiffure</option><option>Salle de sport</option><option>Cabinet (dentiste, médecin, kiné)</option><option>Boutique de vêtements</option><option>Autre commerce</option></select></label>
+<input type="hidden" name="locale" value="fr"><input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<button type="submit">Recevoir le tableau</button>
+<p class="fine" id="msg">Gratuit. Le lien du fichier, puis deux e-mails pour bien démarrer. Désinscription en un clic.</p>
+</form>
+</div>
+</div></div></div>
+</section>
+
+<style>
+.stack{padding:88px 0 72px}
+.stack .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.stack h2{font-size:clamp(36px,4.4vw,56px)}
+.stack p{max-width:30em;color:var(--mut)}
+.poster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;column-gap:14px;row-gap:6px}
+.n{font:900 1em/.82 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.01em}
+.n small{font-size:.42em}
+.l{font-size:14px;line-height:1.3;color:var(--mut);padding-bottom:.4em;align-self:end}
+.l b{color:var(--ink);font-weight:700}
+.p1{grid-column:1/4;font-size:clamp(130px,17vw,240px);color:var(--blue)}
+.p1l{grid-column:4/7}
+.p2{grid-column:1/3;font-size:clamp(84px,10vw,150px)}
+.p2l{grid-column:3/5}
+.p3{grid-column:5/7;font-size:clamp(70px,8vw,120px);color:var(--ochre);text-align:right}
+.p4l{grid-column:1/3}
+.p4{grid-column:3/7;font-size:clamp(110px,14vw,200px);text-align:right}
+.rule{grid-column:1/-1;height:2px;background:var(--ink);margin:10px 0}
+@media(max-width:860px){.stack .w{grid-template-columns:1fr;gap:32px}}
+</style>
+<section class="stack"><div class="w">
+<div>
+<h2>Ce que j'ai trouvé dans 50 commerces de Sfax</h2>
+<p>Cafés, salons de beauté, salles de sport, dentistes et boutiques de vêtements, audités les 11 et 12 décembre 2026 sur 20 critères publics : fiche Google, Instagram, Facebook, site web et publicité.</p>
+</div>
+<div class="poster">
+<div class="n p1">48<small>/100</small></div><div class="l p1l"><b>Score moyen.</b> Les commerces sont présents en ligne, mais peu transforment cette présence en clients.</div>
+<div class="rule"></div>
+<div class="n p2">88<small>%</small></div><div class="l p2l"><b>n'ont pas de site web.</b> Tout repose sur Google et Instagram.</div>
+<div class="n p3">80<small>%</small></div>
+<div class="l" style="grid-column:5/7;text-align:right"><b>ne répondent pas</b> à leurs avis Google.</div>
+<div class="rule"></div>
+<div class="l p4l"><b>n'affichent aucun prix</b> ni offre claire. Le client doit écrire pour savoir.</div>
+<div class="n p4">92<small>%</small></div>
+</div>
+</div></section>
+
+<style>
+.doors{background:var(--ink);color:var(--chaux);padding:80px 0}
+:root[data-theme=dark] .doors,:root:not([data-theme=light]) .doors{background:light-dark(#1A1714,#0B0908)}
+.doors .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:center}
+.doors h2{font-size:clamp(34px,4vw,52px)}
+.doors p{color:#B9B2A7;max-width:28em}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.pick button{font:600 15px "Sofia Sans",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid #F6F3EC;background:transparent;color:#F6F3EC;border-radius:2px;cursor:pointer}
+.pick button[aria-pressed=true]{background:#F6F3EC;color:#1A1714}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#B9B2A7}
+.key i{display:inline-block;width:12px;height:18px;border-radius:6px 6px 0 0;margin-right:6px;vertical-align:-3px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.grid b{position:relative;aspect-ratio:3/5;border-radius:50% 50% 0 0/32% 32% 0 0;transition:opacity .3s,transform .3s}
+.grid b::after{content:"";position:absolute;left:46%;top:58%;width:8%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.35)}
+.grid b.f{background:var(--blue)}.grid b.m{background:var(--ochre)}.grid b.l{background:transparent;border:2px solid #6B645C}
+.grid b.off{opacity:.14}
+.grid span{position:absolute;inset:auto 0 6%;text-align:center;font:800 15px "Sofia Sans Extra Condensed",sans-serif;color:#fff}
+.grid b.m span{color:#1A1714}.grid b.l span{color:#B9B2A7}
+.sum{margin-top:18px;font-size:15px;color:#B9B2A7;min-height:1.6em}
+@media(max-width:860px){.doors .w{grid-template-columns:1fr;gap:28px}.grid{gap:5px}.grid span{font-size:12px}}
+</style>
+<section class="doors"><div class="w">
+<div>
+<h2>Cinquante commerces, cinquante portes</h2>
+<p>Chaque porte est un commerce audité, avec son score sur 100. Choisissez un secteur pour voir où il se situe.</p>
+<div class="pick" id="pick" role="group" aria-label="Choisir un secteur"></div>
+<div class="key"><span><i style="background:#1E40C8"></i>70 et plus</span><span><i style="background:#F2A43A"></i>40 à 65</span><span><i style="border:2px solid #6B645C"></i>moins de 40</span></div>
+</div>
+<div><div class="grid" id="grid" aria-label="Scores des 50 commerces"></div><div class="sum" id="sum" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.inside{padding:88px 0 40px;overflow:hidden}
+.inside .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.inside h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px}
+.fan{position:relative;height:440px}
+.sheet{position:absolute;left:8%;top:40px;width:78%;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 18px;box-shadow:10px 12px 0 -2px rgba(26,23,20,.12);transform-origin:12% 100%;transition:transform .35s,z-index 0s;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.sheet .tab{position:absolute;top:-30px;left:14px;font:600 13px "Sofia Sans",sans-serif;padding:6px 12px;background:var(--card);border:1.5px solid var(--ink);border-bottom:0}
+.sheet h3{font-size:30px;margin-bottom:8px}
+.sheet .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.sheet .row b{color:var(--blue)}
+.sheet[aria-pressed=true]{z-index:5!important;transform:rotate(0) translate(0,-6px)!important;border-color:var(--blue)}
+.sheet[aria-pressed=true] .tab{background:var(--ochre);color:#1A1714;border-color:var(--blue)}
+.desc{min-height:9em}
+.desc h3{font-size:34px;margin-bottom:8px}
+.desc ul{padding-left:20px;margin:10px 0 0}
+.list{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:14px;color:var(--mut)}
+@media(max-width:860px){.inside .w{grid-template-columns:1fr}.fan{height:400px}}
+</style>
+<section class="inside"><div class="w">
+<div>
+<h2>Six onglets, un seul fichier à copier dans votre Drive</h2>
+<div class="desc" id="desc" aria-live="polite"></div>
+<div class="list">Mode d'emploi · Saisie hebdo · Tableau de bord · Objectifs · Plan 30 jours · Repères Sfax</div>
+</div>
+<div class="fan" id="fan"></div>
+</div></section>
+
+<style>
+.me{background:var(--ochre);color:#1A1714;padding:72px 0}
+.me .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.me h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:16px}
+.me p{margin:0 0 14px;max-width:32em}
+.contact{display:grid;gap:4px;align-content:start;font-size:19px}
+.contact div{padding:14px 0;border-bottom:2px solid #1A1714}
+.contact span{display:block;font-size:13px;opacity:.75}
+@media(max-width:780px){.me .w{grid-template-columns:1fr;gap:24px}}
+footer{padding:24px 0;font-size:13.5px;color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="me" id="contact"><div class="w">
+<div>
+<h2>Qui a fait ce tableau</h2>
+<p>Je m'appelle Hachem Zenati. J'ai une licence en informatique de gestion, spécialité business intelligence, et je suis en master de marketing digital à Sfax.</p>
+<p>J'ai audité les commerces de la ville un par un. Ce tableau est la version pratique de cette étude : ce que je mesurerais chaque semaine si le commerce était le mien.</p>
+</div>
+<div class="contact">
+<div><span>E-mail</span><a href="mailto:hechem.znetti2004@gmail.com">hechem.znetti2004@gmail.com</a></div>
+<div><span>WhatsApp</span><a href="https://wa.me/21692607261">+216 92 607 261</a></div>
+<div><span>Vous préférez un diagnostic de votre commerce ?</span>Écrivez-moi, je vous envoie votre fiche sur les 20 critères.</div>
+</div>
+</div></section>
+<footer><div class="w"><span>Tableau de bord marketing digital pour commerces locaux</span><span>Sfax, décembre 2026</span></div></footer>
+
+<script>
+{
+// Formulaire Brevo « Inscription tableau de bord », liste « Tableau de bord, inscrits »
+const BREVO_ACTION = "https://dc41697a.sibforms.com/serve/MUIFAJ4ywGmW7p_G71eqjhq_M8gzDqBTjiTT8dGaWixSzhHpGtT7tWKQOFUxnR1NrRTKXBFnlvREPZPIhrKhLkU1-PhxRf3I-Qd1wMv9sdHRwyxK-PAHLBCyJoTq0WLgDvd3bboWgsyMmeUKal4Gqivi_kHCIeu2fgRaY48aySAyg9Y9RRo1Slj_gyujBvqpFmzA7gpbm6tgAu4B0A";
+const PREVIEW = false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// 50 commerces audités : [secteur, score]
+const S={c:"Cafés",b:"Beauté",s:"Sport",d:"Dentistes",v:"Vêtements"};
+const D=[["c",50],["c",30],["c",60],["c",30],["c",40],["c",65],["c",40],["c",75],["c",55],["c",65],["b",10],["b",65],["b",50],["b",45],["b",30],["b",70],["b",45],["b",60],["b",75],["b",90],["s",75],["s",60],["s",35],["s",45],["s",60],["s",45],["s",55],["s",60],["s",30],["s",45],["d",40],["d",40],["d",55],["d",60],["d",70],["d",25],["d",35],["d",30],["d",35],["d",65],["v",60],["v",20],["v",5],["v",60],["v",60],["v",20],["v",35],["v",65],["v",30],["v",35]];
+const lvl=n=>n>=70?"f":n>=40?"m":"l";
+const grid=document.getElementById('grid'),sum=document.getElementById('sum'),pick=document.getElementById('pick');
+grid.innerHTML=D.map(([s,n])=>`<b class="${lvl(n)}" data-s="${s}" title="${S[s]} : ${n} sur 100"><span>${n}</span></b>`).join('');
+pick.innerHTML=[["all","Tous"],...Object.entries(S)].map(([k,v],i)=>`<button type="button" data-k="${k}" aria-pressed="${i==0}">${v}</button>`).join('');
+const show=k=>{
+  [...grid.children].forEach(d=>d.classList.toggle('off',k!="all"&&d.dataset.s!=k));
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+  const xs=D.filter(d=>k=="all"||d[0]==k).map(d=>d[1]);
+  const avg=xs.reduce((a,b)=>a+b,0)/xs.length;
+  sum.textContent=(k=="all"?"Les 50 commerces":S[k])+" : moyenne "+(Math.round(avg*10)/10).toString().replace('.',',')+" sur 100, meilleur score "+Math.max(...xs)+".";
+};
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show("all");
+
+const T=[
+ {n:"Saisie hebdo",h:"Une ligne par semaine",p:"Chaque lundi, vous notez les chiffres de la semaine passée. Chaque titre de colonne dit où trouver le chiffre.",l:["Google : vues, appels, itinéraires, avis, note","Instagram et Facebook : comptes touchés, visites, clics","WhatsApp, réservations, clients venus d'internet"],m:[["Vues de la fiche","640"],["Appels","18"],["Conversations WhatsApp","34"],["Clients venus d'internet","15"]],r:-11},
+ {n:"Tableau de bord",h:"La semaine, comparée",p:"Chaque indicateur face à la semaine d'avant, à la moyenne des quatre dernières et à votre objectif, plus le parcours de vos clients de la première vue à l'achat.",l:["Évolution en pourcentage","Objectif atteint ou pas encore","Courbe des contacts et des clients"],m:[["Ils vous voient","4 740"],["Ils s'intéressent","219"],["Ils vous contactent","127"],["Ils deviennent clients","15"]],r:-3},
+ {n:"Plan 30 jours",h:"Douze actions à cocher",p:"Classées de la plus rapide à la plus longue, sur quatre semaines, avec le temps qu'elles prennent et combien de commerces de Sfax les font déjà.",l:["Semaine 1 : votre fiche Google","Semaine 2 : faciliter le contact","Semaines 3 et 4 : contenu et premier test de publicité"],m:[["Répondre aux avis","45 min"],["Bouton WhatsApp sur Facebook","10 min"],["Publier une offre avec un prix","30 min"],["Publicité locale, 5 DT par jour","30 min"]],r:6}
+];
+const fan=document.getElementById('fan'),desc=document.getElementById('desc');
+fan.innerHTML=T.map((t,i)=>`<button type="button" class="sheet" data-i="${i}" style="transform:rotate(${t.r}deg) translate(${i*7}%,${i*26}px);z-index:${i+1}"><span class="tab">${esc(t.n)}</span><h3>${esc(t.h)}</h3>${t.m.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</button>`).join('');
+const open=i=>{
+  fan.querySelectorAll('.sheet').forEach(s=>s.setAttribute('aria-pressed',s.dataset.i==i));
+  const t=T[i];
+  desc.innerHTML=`<h3>${esc(t.n)}</h3><p>${esc(t.p)}</p><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+};
+fan.addEventListener('click',e=>{const s=e.target.closest('.sheet');if(s)open(+s.dataset.i)});
+open(1);
+
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=document.getElementById('prenom').value.trim(),m=document.getElementById('email').value.trim();
+  if(!p||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){msg.textContent="Indiquez votre prénom et une adresse e-mail valide.";msg.style.color="#FFD08A";return}
+  if(BREVO_ACTION&&!PREVIEW){f.action=BREVO_ACTION;f.method="POST";f.submit();return}
+  document.getElementById('formbox').innerHTML=`<div class="done"><b>Merci ${esc(p)}.</b>Sur la page en ligne, l'inscription part vers Brevo et le tableau arrive par e-mail. Cet aperçu n'envoie rien.</div>`;
+});
+}
+</script>
+</body>
+</html>
